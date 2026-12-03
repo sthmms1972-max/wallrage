@@ -120,6 +120,51 @@ h1{width:100%;box-sizing:border-box}
 #cw,#cwn{font-weight:600;color:var(--fg);margin:6px 0 0;text-align:center;white-space:nowrap;width:100%;overflow:hidden}#cw span,#cwn span{display:inline-block;line-height:1.15}
 .m{display:none}
 @media (max-width:560px){.bar .m{display:inline}.bar>.btns:first-child{flex-wrap:nowrap;width:100%;align-items:stretch}.bar>.btns:first-child button{flex:1 1 auto;padding:10px 5px!important;font-size:clamp(13px,6.3vw,25.6px)!important;white-space:nowrap;line-height:1.1}}
+/* phone: everything under the title except the board is sized from the height left over, so the page fits without scrolling */
+@media (max-width:560px){
+body{padding:4px 0 4px!important}
+.wrap{gap:4px!important;--h:clamp(24px,calc((100dvh - 100vw - 112px)/5.3),46px)}
+#board{margin:4px 0!important}
+.players{height:var(--h)!important;min-height:0!important;gap:4px}
+.pl{padding:0 6px!important;gap:6px!important;border-width:3px!important}
+.dot{width:calc(var(--h)*.38)!important;height:calc(var(--h)*.38)!important}
+.pl b{font-size:calc(var(--h)*.36)!important;line-height:1.1}.pl span{font-size:calc(var(--h)*.3)!important;line-height:1.1!important}
+.pl .ck{font-size:calc(var(--h)*.48)!important}
+.bar{min-height:0!important;gap:4px!important}.bar .btns{gap:4px!important}.bar>#msg:empty{display:none}
+.bar button{height:var(--h)!important;padding:0 5px!important;font-size:calc(var(--h)*.46)!important;line-height:1.02!important;border-radius:calc(var(--h)*.3)!important;box-sizing:border-box}
+.bar>.btns:first-child button{font-size:calc(var(--h)*.4)!important;padding:0 4px!important;line-height:1.02!important}
+.lvl{margin-top:0!important;gap:10px!important;height:calc(var(--h)*.8)}#lvlt{font-size:calc(var(--h)*.5)!important;min-width:0!important}#lvl{height:calc(var(--h)*.8)!important}
+#cw{margin:0!important;font-size:calc(var(--h)*.5)}#cwn{margin:0!important;font-size:calc(var(--h)*.75)}
+}
+/* phone on its side: the board in the middle, as tall as the screen; title and every control to its right */
+@media (orientation:landscape) and (max-height:520px){
+body{zoom:1!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;padding:0!important;justify-content:center!important}
+.main{--W:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;--S:calc((100vw - var(--W))/2);--gp:4px;--R:calc(var(--S) - 5*var(--gp) - 6px - env(safe-area-inset-right,0px));--u:calc((var(--W) - 8*var(--gp))/8);width:100vw;gap:0!important}
+.wrap{width:100vw!important;height:var(--W)!important;display:grid!important;grid-template-columns:var(--S) var(--W) repeat(3,calc(var(--R)/3))!important;grid-template-rows:repeat(8,var(--u)) 0!important;column-gap:var(--gp)!important;row-gap:var(--gp)!important;align-items:stretch!important}
+.wrap>#board{grid-column:2!important;grid-row:1/-1!important;margin:0 calc(-1*var(--gp)) 0 0!important;align-self:start}
+.wrap>.top{display:contents!important}
+.top h1{grid-column:3/6;grid-row:1;align-self:center;font-size:calc(var(--R)*.095)!important;line-height:1.1!important;white-space:nowrap!important;text-align:center!important;margin:0!important;padding:0!important;overflow:hidden}
+.wrap:has(#gpu:not([hidden])) .top h1{grid-column:3/5}
+.top #gpu{grid-column:5;grid-row:1}
+.top #theme{grid-column:4;grid-row:8}
+.wrap>.players{grid-column:3/6!important;grid-row:2!important;height:auto!important;min-height:0!important;gap:var(--gp)!important}
+.pl{padding:0 4px!important;gap:4px!important;border-width:2px!important;border-radius:7px!important;min-width:0;overflow:hidden}
+.dot{width:calc(var(--u)*.3)!important;height:calc(var(--u)*.3)!important}
+.pl b{font-size:calc(var(--u)*.3)!important;line-height:1.1}.pl span{font-size:calc(var(--u)*.24)!important;line-height:1.1!important;white-space:nowrap}
+.pl{position:relative}.pl .ck{position:absolute;top:calc(var(--u)*.06);right:5px;font-size:calc(var(--u)*.32)!important;line-height:1.1}
+.wrap>#cw{grid-column:3/6!important;grid-row:3!important;align-self:center!important;margin:0!important;text-align:center!important}
+.wrap>#cwn{grid-column:4/6!important;grid-row:4!important;align-self:center!important;margin:0!important;text-align:center!important}
+.wrap>.lvl{grid-column:3/6!important;grid-row:5!important;margin:0!important;gap:6px!important;height:auto!important}
+.wrap>.lvl #lvlt{font-size:calc(var(--u)*.36)!important}.wrap>.lvl #lvl{height:100%!important}
+.top #theme,.top #gpu,.bar button{height:auto!important;width:100%!important;margin:0!important;padding:0 2px!important;font-size:calc(var(--u)*.34)!important;line-height:1.02!important;border-radius:calc(var(--u)*.22)!important;justify-self:stretch!important}
+.bar .m{display:inline}
+.wrap>.bar #clockbtn,.wrap>.bar #start,.wrap>.bar #back,.wrap>.bar #fwd,.wrap>.bar #new,.wrap>.bar #undo,.wrap>.bar #resign,.wrap>.bar #flip,.wrap>.bar #copy,.wrap>.lvl,.wrap>#cw,.wrap>#cwn{margin:0!important;width:100%!important;justify-self:stretch!important;padding-left:2px!important;padding-right:2px!important}.wrap>.lvl,.wrap>#cw,.wrap>#cwn{padding:0!important}
+.wrap>.bar #clockbtn{grid-column:3!important;grid-row:4!important}
+.wrap>.bar #start{grid-column:3!important;grid-row:6!important}.wrap>.bar #back{grid-column:4!important;grid-row:6!important}.wrap>.bar #fwd{grid-column:5!important;grid-row:6!important}
+.wrap>.bar #new{grid-column:3!important;grid-row:7!important}.wrap>.bar #undo{grid-column:4!important;grid-row:7!important}.wrap>.bar #resign{grid-column:5!important;grid-row:7!important}
+.wrap>.bar #flip{grid-column:3!important;grid-row:8!important}.wrap>.bar #copy{grid-column:5!important;grid-row:8!important}
+.wrap>.bar #msg{grid-column:3/6!important;grid-row:3!important;align-self:stretch;justify-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(var(--u)*.36);font-weight:600;background:var(--bg);z-index:4}.wrap>.bar #msg:empty{display:none}
+}
 #gpu[hidden]{display:none!important}
 </style>
 </head>
@@ -154,7 +199,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 // Undo takes the clock off.
 const START=6e4,ADD=3e3,T={on:!1,left:[START,START],run:null,at:0,len:0,turn:0,dead:!1,counted:!1};
 let FV=0,WB={};try{WB=JSON.parse(localStorage.getItem("q-clockwins-by")||"{}")||{}}catch{}{let ch=!1;for(const k of Object.keys(WB)){const m=/^[cg]([1-7])$/.exec(k);if(m){WB["L"+m[1]]=(WB["L"+m[1]]||0)+(+WB[k]||0);delete WB[k];ch=!0}}if(ch)try{localStorage.setItem("q-clockwins-by",JSON.stringify(WB))}catch{}}
-const fit=(x,txt,k)=>{const s=x&&x.firstChild;if(!s)return;const a=x.getBoundingClientRect().width,key=txt+"|"+a+"|"+FV;if(x._k===key)return;x._k=key;s.textContent=txt;s.style.fontSize="10px";const w=s.getBoundingClientRect().width;if(w>0&&a>0)s.style.fontSize=Math.min(80,Math.floor(10*a/w*10*(k||.985))/10)+"px"};
+const fit=(x,txt,k)=>{const s=x&&x.firstChild;if(!s)return;const a=x.getBoundingClientRect().width,mx=matchMedia("(max-width:560px)").matches?parseFloat(getComputedStyle(x).fontSize):80,key=txt+"|"+a+"|"+mx+"|"+FV;if(x._k===key)return;x._k=key;s.textContent=txt;s.style.fontSize="10px";const w=s.getBoundingClientRect().width;if(w>0&&a>0)s.style.fontSize=Math.min(mx,Math.floor(10*a/w*10*(k||.985))/10)+"px"};
 T.cw=()=>{fit(document.getElementById("cw"),"Only clock games score");const n=WB["L"+LV]||0;fit(document.getElementById("cwn"),n+(n===1?" win":" wins")+" · Level "+LV,.85)};
 addEventListener("resize",()=>T.cw());document.fonts&&document.fonts.ready&&document.fonts.ready.then(()=>{FV++;T.cw()});addEventListener("load",()=>{FV++;T.cw()});try{const r=new ResizeObserver(()=>T.cw());r.observe(document.getElementById("cw"));r.observe(document.getElementById("cwn"))}catch{}document.getElementById("lvl").addEventListener("input",()=>T.cw());
 const hum=f=>p==="off"||p==="red"&&f===1||p==="blue"&&f===0,now=()=>performance.now();
